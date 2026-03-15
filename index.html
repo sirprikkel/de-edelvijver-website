@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="De Edelvijver — Natuurgebied in Oss aan de Diamantweg. Wandelen, joggen en genieten van de eenden. 4.5 sterren op Google. Vrij toegankelijk.">
+  <title>De Edelvijver — Natuurgebied Oss</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pond: '#0C4A6E',
+            'pond-mid': '#0369A1',
+            'pond-light': '#38BDF8',
+            reed: '#365314',
+            'reed-light': '#4D7C0F',
+            lily: '#A3E635',
+            mist: '#F0F9FF',
+            shore: '#FEF9C3',
+            pebble: '#E2E8F0',
+            dark: '#0F172A',
+          },
+          fontFamily: {
+            serif: ['Lora', 'serif'],
+            sans: ['Raleway', 'sans-serif'],
+          },
+          borderRadius: { 'organic': '24px', 'organic-sm': '16px' }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script defer src="https://analytics.code-lieshout.nl/prikkel" data-website-id="6ab176f8-6961-4f01-a98f-a695dedbbaee"></script>
+  <style>
+    body { font-family: 'Raleway', sans-serif; }
+    h1, h2, h3 { font-family: 'Lora', serif; }
+    .hero-overlay { background: linear-gradient(180deg, rgba(12,74,110,0.1) 0%, rgba(15,23,42,0.75) 100%); }
+    .photo-card { transition: transform 0.4s ease, box-shadow 0.4s ease; }
+    .photo-card:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 16px 40px rgba(12,74,110,0.15); }
+    .lightbox { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:100; justify-content:center; align-items:center; cursor:pointer; }
+    .lightbox.active { display:flex; }
+    .lightbox img { max-width:90vw; max-height:90vh; border-radius:16px; object-fit:contain; }
+  </style>
+</head>
+<body class="bg-mist text-dark">
+
+  <!-- Navbar -->
+  <nav class="bg-white/90 backdrop-blur-sm shadow-sm fixed w-full top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="flex items-center gap-3 cursor-pointer">
+          <div class="w-10 h-10 bg-pond rounded-full flex items-center justify-center">
+            <svg class="w-6 h-6 text-pond-light" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+          </div>
+          <span class="font-serif font-semibold text-pond text-lg">De Edelvijver</span>
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#over" class="text-dark/70 hover:text-pond cursor-pointer transition-colors duration-200">Over</a>
+          <a href="#fotos" class="text-dark/70 hover:text-pond cursor-pointer transition-colors duration-200">Foto's</a>
+          <a href="#reviews" class="text-dark/70 hover:text-pond cursor-pointer transition-colors duration-200">Reviews</a>
+          <a href="#bezoek" class="bg-pond text-white px-5 py-2.5 rounded-organic-sm font-medium cursor-pointer hover:bg-pond-mid transition-colors duration-200">Route</a>
+        </div>
+        <button id="menuBtn" class="md:hidden p-2 cursor-pointer" aria-label="Menu openen">
+          <svg class="w-6 h-6 text-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+      <div class="px-4 py-4 space-y-3">
+        <a href="#over" class="block text-dark/70 cursor-pointer">Over</a>
+        <a href="#fotos" class="block text-dark/70 cursor-pointer">Foto's</a>
+        <a href="#reviews" class="block text-dark/70 cursor-pointer">Reviews</a>
+        <a href="#bezoek" class="block bg-pond text-white px-5 py-2.5 rounded-organic-sm font-medium text-center cursor-pointer">Route</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="relative min-h-[80vh] flex items-center pt-16">
+    <div class="absolute inset-0">
+      <img src="images/google_place_1.jpg" alt="De Edelvijver in Oss — natuurgebied met vijver" class="w-full h-full object-cover">
+      <div class="hero-overlay absolute inset-0"></div>
+    </div>
+    <div class="relative max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-20">
+      <div class="max-w-2xl">
+        <span class="inline-block bg-pond/30 backdrop-blur-sm text-white px-4 py-1.5 rounded-full text-sm font-medium mb-6">Natuurgebied · Oss</span>
+        <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+          De Edelvijver
+        </h1>
+        <p class="text-white/90 text-lg md:text-xl mb-8 leading-relaxed">
+          Een heerlijk park om je even helemaal af te sluiten van de buitenwereld. Wandelen, joggen of genieten van de eenden aan de Diamantweg in Oss.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="https://maps.google.com/?q=De+Edelvijver+Diamantweg+30+Oss" target="_blank" rel="noopener" class="bg-pond-mid hover:bg-pond text-white font-semibold px-8 py-3.5 rounded-organic-sm text-center cursor-pointer transition-colors duration-200 inline-flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Route plannen
+          </a>
+          <a href="#fotos" class="border-2 border-white text-white hover:bg-white hover:text-pond font-semibold px-8 py-3.5 rounded-organic-sm text-center cursor-pointer transition-colors duration-200">
+            Bekijk foto's
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="bg-pond text-white py-8">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="grid grid-cols-3 gap-6">
+        <div class="text-center">
+          <div class="text-2xl md:text-3xl font-serif font-bold text-pond-light">4.5</div>
+          <div class="text-white/70 text-sm mt-1">Google rating ⭐</div>
+        </div>
+        <div class="text-center">
+          <div class="text-2xl md:text-3xl font-serif font-bold text-pond-light">14</div>
+          <div class="text-white/70 text-sm mt-1">Reviews</div>
+        </div>
+        <div class="text-center">
+          <div class="text-2xl md:text-3xl font-serif font-bold text-pond-light">Gratis</div>
+          <div class="text-white/70 text-sm mt-1">Vrij toegankelijk</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Over -->
+  <section id="over" class="py-20 bg-mist">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="font-serif text-3xl md:text-4xl font-bold text-pond mb-6">Over De Edelvijver</h2>
+          <p class="text-dark/70 leading-relaxed mb-4">
+            De Edelvijver is een heerlijk park aan de Diamantweg in Oss. Niet bepaald groot, maar perfect om je even helemaal af te sluiten van de buitenwereld.
+          </p>
+          <p class="text-dark/70 leading-relaxed mb-4">
+            Een leuke vijver om omheen te wandelen of te joggen. Ook leuk voor kinderen om wat te kijken bij het water. De eenden zijn bijzonder vriendelijk — ze vragen om brood in plaats van het gewoon uit je handen te trekken.
+          </p>
+          <p class="text-dark/70 leading-relaxed">
+            Een fijn wandelplekje en mooi gebied midden in de wijk.
+          </p>
+          <div class="grid grid-cols-3 gap-4 mt-8">
+            <div class="bg-white rounded-organic-sm p-5 shadow-sm text-center">
+              <svg class="w-8 h-8 text-pond mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+              <h3 class="font-serif font-semibold text-sm">Wandelen</h3>
+            </div>
+            <div class="bg-white rounded-organic-sm p-5 shadow-sm text-center">
+              <svg class="w-8 h-8 text-pond mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              <h3 class="font-serif font-semibold text-sm">Joggen</h3>
+            </div>
+            <div class="bg-white rounded-organic-sm p-5 shadow-sm text-center">
+              <svg class="w-8 h-8 text-reed-light mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+              <h3 class="font-serif font-semibold text-sm">Natuur</h3>
+            </div>
+          </div>
+        </div>
+        <div>
+          <img src="images/google_place_2.jpg" alt="Vijver en natuur bij De Edelvijver" class="rounded-organic shadow-lg w-full" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Foto's -->
+  <section id="fotos" class="py-20 bg-pebble">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <h2 class="font-serif text-3xl md:text-4xl font-bold text-pond mb-4">De Edelvijver in beeld</h2>
+        <p class="text-dark/60">Foto's van bezoekers via Google Maps</p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+        <div class="photo-card rounded-organic overflow-hidden shadow-sm cursor-pointer" onclick="openLightbox(this)">
+          <img src="images/google_place_1.jpg" alt="De Edelvijver overzicht" class="w-full h-48 md:h-64 object-cover" loading="lazy">
+        </div>
+        <div class="photo-card rounded-organic overflow-hidden shadow-sm cursor-pointer" onclick="openLightbox(this)">
+          <img src="images/google_place_2.jpg" alt="Water en groen" class="w-full h-48 md:h-64 object-cover" loading="lazy">
+        </div>
+        <div class="photo-card rounded-organic overflow-hidden shadow-sm cursor-pointer" onclick="openLightbox(this)">
+          <img src="images/google_place_3.jpg" alt="Wandelpad langs de vijver" class="w-full h-48 md:h-64 object-cover" loading="lazy">
+        </div>
+        <div class="photo-card rounded-organic overflow-hidden shadow-sm cursor-pointer" onclick="openLightbox(this)">
+          <img src="images/google_place_4.jpg" alt="Eenden bij De Edelvijver" class="w-full h-48 md:h-64 object-cover" loading="lazy">
+        </div>
+        <div class="photo-card rounded-organic overflow-hidden shadow-sm cursor-pointer md:col-span-2" onclick="openLightbox(this)">
+          <img src="images/google_place_5.jpg" alt="Natuur De Edelvijver Oss" class="w-full h-48 md:h-64 object-cover" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="py-20 bg-mist">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <h2 class="font-serif text-3xl md:text-4xl font-bold text-pond mb-2">Wat bezoekers zeggen</h2>
+        <div class="flex items-center justify-center gap-2 mt-2">
+          <span class="text-2xl font-serif font-bold text-pond">4.5</span>
+          <span class="text-yellow-500">⭐⭐⭐⭐⭐</span>
+          <span class="text-dark/50 text-sm">14 reviews op Google</span>
+        </div>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-white rounded-organic-sm p-6 shadow-sm">
+          <div class="text-yellow-500 mb-2">⭐⭐⭐⭐⭐</div>
+          <p class="text-dark/70 text-sm leading-relaxed mb-3">"Heerlijk park, niet bepaald groot maar perfect om je even helemaal af te sluiten van de buitenwereld"</p>
+          <p class="text-dark/50 text-xs font-medium">— Kenny van Weert</p>
+        </div>
+        <div class="bg-white rounded-organic-sm p-6 shadow-sm">
+          <div class="text-yellow-500 mb-2">⭐⭐⭐⭐⭐</div>
+          <p class="text-dark/70 text-sm leading-relaxed mb-3">"Geweldige eenden, zo vriendelijk ook. Ze vragen om brood in plaats van het gewoon uit je handen te trekken"</p>
+          <p class="text-dark/50 text-xs font-medium">— Frits van Puttenberg</p>
+        </div>
+        <div class="bg-white rounded-organic-sm p-6 shadow-sm">
+          <div class="text-yellow-500 mb-2">⭐⭐⭐⭐</div>
+          <p class="text-dark/70 text-sm leading-relaxed mb-3">"Leuke vijver om omheen te wandelen of te joggen. Ook leuk voor kinderen"</p>
+          <p class="text-dark/50 text-xs font-medium">— Job Van Gogh</p>
+        </div>
+        <div class="bg-white rounded-organic-sm p-6 shadow-sm">
+          <div class="text-yellow-500 mb-2">⭐⭐⭐⭐</div>
+          <p class="text-dark/70 text-sm leading-relaxed mb-3">"Fijn wandelplekje"</p>
+          <p class="text-dark/50 text-xs font-medium">— Gertie VB</p>
+        </div>
+        <div class="bg-white rounded-organic-sm p-6 shadow-sm">
+          <div class="text-yellow-500 mb-2">⭐⭐⭐⭐⭐</div>
+          <p class="text-dark/70 text-sm leading-relaxed mb-3">"Mooi gebied"</p>
+          <p class="text-dark/50 text-xs font-medium">— Jan van der Wijst</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bezoek -->
+  <section id="bezoek" class="py-20 bg-pond text-white">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="font-serif text-3xl md:text-4xl font-bold mb-6">Kom langs</h2>
+          <div class="space-y-5">
+            <div class="flex items-start gap-4">
+              <svg class="w-6 h-6 text-pond-light flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <div>
+                <h3 class="font-semibold">Adres</h3>
+                <p class="text-white/80">Diamantweg 30, 5345 TV Oss</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <svg class="w-6 h-6 text-pond-light flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <div>
+                <h3 class="font-semibold">Toegang</h3>
+                <p class="text-white/80">Gratis — vrij toegankelijk</p>
+              </div>
+            </div>
+          </div>
+          <a href="https://maps.google.com/?q=De+Edelvijver+Diamantweg+30+Oss" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-white text-pond font-semibold px-8 py-3.5 rounded-organic-sm mt-8 cursor-pointer hover:bg-mist transition-colors duration-200">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            Open in Google Maps
+          </a>
+        </div>
+        <div class="rounded-organic overflow-hidden shadow-lg">
+          <iframe
+            src="https://maps.google.com/maps?q=De+Edelvijver+Diamantweg+30+Oss&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="Locatie De Edelvijver"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white/60 py-12">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="text-center">
+        <h3 class="font-serif text-white font-semibold text-lg mb-2">De Edelvijver</h3>
+        <p class="text-white/50 mb-1">Diamantweg 30, 5345 TV Oss</p>
+        <p class="text-white/50 mb-6">Natuurgebied · Vrij toegankelijk</p>
+        <p class="text-white/30 text-sm">Gebouwd door <a href="https://www.code-lieshout.nl" class="text-pond-light hover:text-white cursor-pointer transition-colors duration-200">Code Lieshout</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Vergroot">
+  </div>
+
+  <script>
+    document.getElementById('menuBtn').addEventListener('click', function() { document.getElementById('mobileMenu').classList.toggle('hidden'); });
+    function openLightbox(el) { const img=el.querySelector('img'); document.getElementById('lightboxImg').src=img.src; document.getElementById('lightboxImg').alt=img.alt; document.getElementById('lightbox').classList.add('active'); }
+    function closeLightbox() { document.getElementById('lightbox').classList.remove('active'); }
+    document.addEventListener('keydown', function(e) { if(e.key==='Escape') closeLightbox(); });
+    document.querySelectorAll('a[href^="#"]').forEach(a => { a.addEventListener('click', function(e) { e.preventDefault(); const t=document.querySelector(this.getAttribute('href')); if(t){t.scrollIntoView({behavior:'smooth',block:'start'}); document.getElementById('mobileMenu').classList.add('hidden');} }); });
+  </script>
+</body>
+</html>
